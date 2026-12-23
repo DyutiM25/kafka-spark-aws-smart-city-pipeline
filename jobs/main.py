@@ -124,7 +124,8 @@ def produce_data_to_kafka(producer, topic, data):
         value=json.dumps(data, default=json_serializer).encode('utf-8'),
         on_delivery=delivery_report
     )
-    producer.flush()
+    # Serve delivery callbacks without blocking; messages are batched and flushed in the background
+    producer.poll(0)
 
 def simulate_journey(producer, device_id):
     while True:
@@ -155,13 +156,16 @@ def simulate_journey(producer, device_id):
 
 
 
-if __name__ == "__main__":
-    producer_config = {
-        'bootstrap.servers': KAFKA_BOOTSTRAP_SERVERS,
+def build_producer_config(bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS):
+    return {
+        'bootstrap.servers': bootstrap_servers,
+        'linger.ms': 5,  # wait up to 5 ms to group messages into one request
         'error_cb' : lambda err: print(f'Kafka errro: {err}')
     }
 
-    producer = SerializingProducer(producer_config)
+
+if __name__ == "__main__":
+    producer = SerializingProducer(build_producer_config())
 
     try:
         simulate_journey(producer, 'Vehicle-DM258')
@@ -169,3 +173,5 @@ if __name__ == "__main__":
         print("Simulation interrupted by user.")
     except Exception as e:
         print(f'Unexpected Error occured : {e}')
+    finally:
+        producer.flush()  # deliver anything still buffered before exiting
