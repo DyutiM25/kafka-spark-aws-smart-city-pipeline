@@ -2,7 +2,7 @@
 
 A **cloud-native, real-time smart city analytics system** built using **Apache Kafka, Apache Spark, Docker, and AWS analytics services** to ingest, process, store, and analyze high-velocity urban data streams such as **vehicle telemetry, GPS, traffic, weather, and emergency events**.
 
-This project demonstrates **end-to-end data engineering**, from real-time ingestion to **serverless analytics and BI visualization**, designed at **production-scale architecture standards**.
+This project demonstrates **end-to-end data engineering**, from real-time ingestion to **serverless SQL analytics**, designed at **production-scale architecture standards**.
 
 ---
 
@@ -20,7 +20,7 @@ The challenge is to:
 - Ingest this data **reliably and in real time**
 - Process and transform it at scale
 - Store it efficiently for analytics
-- Enable **fast querying and visualization** for decision-making systems
+- Enable **fast querying** for decision-making systems
 
 ---
 
@@ -30,10 +30,9 @@ This project implements a **distributed streaming data pipeline** that:
 
 1. Ingests real-time data using **Apache Kafka**
 2. Processes streams using **Apache Spark Structured Streaming**
-3. Stores raw and transformed data in **Amazon S3**
+3. Stores the parsed streams as Parquet in **Amazon S3**
 4. Catalogs data using **AWS Glue Data Catalog**
 5. Enables ad-hoc SQL analytics via **Amazon Athena**
-6. Supports BI dashboards using **Power BI, Tableau, and Looker Studio**
 
 ---
 
@@ -50,12 +49,11 @@ This project implements a **distributed streaming data pipeline** that:
 | Layer | Technology | Purpose |
 |------|-----------|---------|
 | Ingestion | Apache Kafka, ZooKeeper | High-throughput real-time streaming |
-| Processing | Apache Spark (Cluster Mode) | Distributed stream processing |
+| Processing | Apache Spark (1 master, 2 workers) | Distributed stream processing |
 | Containerization | Docker, Docker Compose | Local orchestration & reproducibility |
-| Storage | Amazon S3 | Raw & transformed data lake |
+| Storage | Amazon S3 | Parquet data lake |
 | Metadata | AWS Glue Data Catalog | Schema & table management |
 | Query Engine | Amazon Athena | Serverless SQL analytics |
-| Visualization | Power BI, Tableau, Looker Studio | Dashboards & insights |
 | Security | AWS IAM | Secure access control |
 
 ---
@@ -73,15 +71,13 @@ This project implements a **distributed streaming data pipeline** that:
 
 3. **Apache Spark Structured Streaming**:
    - Consumes Kafka topics
-   - Parses and validates records
-   - Applies transformations and schema enforcement
+   - Parses JSON records
+   - Enforces explicit schemas on each topic
    - Writes structured outputs to **Amazon S3**
 
 4. **AWS Glue Crawlers** automatically infer schemas and populate the Glue Data Catalog.
 
 5. **Amazon Athena** queries data directly from S3 using SQL.
-
-6. **BI Tools** connect to Athena / Redshift for visualization.
 
 ---
 
@@ -112,6 +108,7 @@ LIMIT 10;
 ├── commands.txt              # Useful CLI commands
 ├── Architecture.jpeg         # Architecture diagram
 ├── Athena-Query-Run.jpeg     # Athena query proof
+├── bench/                    # Local benchmark and crash-recovery test
 └── README.md
 ```
 
@@ -126,16 +123,10 @@ LIMIT 10;
 - Amazon S3  
 - AWS Glue  
 - Amazon Athena  
-- Amazon Redshift *(optional downstream)*  
 
 ### DevOps
 - Docker  
 - Docker Compose  
-
-### BI & Visualization
-- Power BI  
-- Tableau  
-- Looker Studio  
 
 
 ---
