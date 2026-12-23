@@ -2,3 +2,6 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+bench/out/
+bench/ivy/
+bench/run.log

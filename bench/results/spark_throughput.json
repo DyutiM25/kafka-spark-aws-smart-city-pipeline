@@ -1,0 +1,1 @@
+RESULT {"rows": 200000, "expected": 200000, "batches": 5, "wall_seconds_first_batch_start_to_last_batch_end": 4.27, "rows_per_sec": 46805.5, "batch_ms_median": 3342, "batch_ms_max": 4197}

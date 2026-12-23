@@ -1,0 +1,3 @@
+{"mode": "as_written", "prefix": "b17980031131", "events": 25000, "seconds": 12.3, "events_per_sec": 2033.2, "sleep_per_tick": 0.0, "delivered": 25000, "failed": 0, "ack_ms_p50": 0.11, "ack_ms_p95": 0.2, "ack_ms_p99": 0.31}
+{"mode": "as_written", "prefix": "b17980031132", "events": 25000, "seconds": 11.93, "events_per_sec": 2095.0, "sleep_per_tick": 0.0, "delivered": 25000, "failed": 0, "ack_ms_p50": 0.1, "ack_ms_p95": 0.14, "ack_ms_p99": 0.19}
+{"mode": "as_written", "prefix": "b17980031133", "events": 25000, "seconds": 11.82, "events_per_sec": 2115.9, "sleep_per_tick": 0.0, "delivered": 25000, "failed": 0, "ack_ms_p50": 0.1, "ack_ms_p95": 0.13, "ack_ms_p99": 0.14}

@@ -1,0 +1,1 @@
+{"mode": "as_written", "prefix": "asw1798001498", "events": 25000, "seconds": 12.79, "events_per_sec": 1954.1, "sleep_per_tick": 0.0, "delivered": 25000, "failed": 0, "ack_ms_p50": 0.12, "ack_ms_p95": 0.26, "ack_ms_p99": 0.6}
